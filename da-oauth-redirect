@@ -1,0 +1,35 @@
+<!doctype html>
+<html>
+  <head>
+    <meta charset="utf-8" />
+    <title>DA OAuth Redirect</title>
+    <style>
+      body{font-family:system-ui; padding:24px; background:#0b0f0d; color:#d9ffe9}
+      code{display:block; padding:12px; background:#07100c; border:1px solid rgba(55,255,154,.35); border-radius:10px; margin-top:10px}
+      a{color:#37ff9a}
+    </style>
+  </head>
+  <body>
+    <h2>DeviantArt OAuth Redirect</h2>
+    <div id="out">Waiting for code…</div>
+    <code id="codebox"></code>
+    <script>
+      const p = new URLSearchParams(location.search);
+      const code = p.get("code");
+      const err  = p.get("error");
+      const desc = p.get("error_description");
+      const out = document.getElementById("out");
+      const box = document.getElementById("codebox");
+
+      if (code) {
+        out.textContent = "✅ Copy this code:";
+        box.textContent = code;
+      } else if (err) {
+        out.textContent = "❌ OAuth error:";
+        box.textContent = err + (desc ? (" — " + desc) : "");
+      } else {
+        out.textContent = "No code yet. This page is only used as a redirect target.";
+      }
+    </script>
+  </body>
+</html>
